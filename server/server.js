@@ -1,5 +1,6 @@
 require('dns').setServers(['8.8.8.8', '1.1.1.1']);
 require('dotenv').config();
+const mongoose = require('mongoose');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -57,7 +58,20 @@ app.use('/api/auth', authLimiter);
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'Fixyn API is running', timestamp: new Date().toISOString() });
 });
+// Database readiness check
+app.get('/api/ready', (req, res) => {
+  const isConnected = mongoose.connection.readyState === 1;
 
+  res.set('Cache-Control', 'no-store');
+
+  res.status(isConnected ? 200 : 503).json({
+    success: isConnected,
+    status: isConnected ? 'ready' : 'not_ready',
+    database: isConnected ? 'connected' : 'unavailable',
+    uptimeSeconds: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString()
+  });
+});
 // API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
