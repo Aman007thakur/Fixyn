@@ -24,6 +24,7 @@ const bookingRoutes = require('./routes/bookingRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const servicePassportRoutes = require('./routes/servicePassportRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
+const validateEnv = require('./config/validateEnv');
 
 const app = express();
 
@@ -100,6 +101,8 @@ const PORT = process.env.PORT || 5000;
  * categoryController.js) as a second safety net.
  */
 const startServer = async () => {
+  validateEnv();
+  
   await connectDB();
 
   console.log('[Fixyn] Running startup category bootstrap…');
