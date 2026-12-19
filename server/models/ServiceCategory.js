@@ -34,11 +34,10 @@ const serviceCategorySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-serviceCategorySchema.pre('validate', function generateSlug(next) {
+serviceCategorySchema.pre('validate', function generateSlug() {
   if (this.name) {
     this.slug = slugify(this.name, { lower: true, strict: true });
   }
-  next();
 });
 
 module.exports = mongoose.model('ServiceCategory', serviceCategorySchema);
