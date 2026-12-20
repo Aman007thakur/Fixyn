@@ -61,23 +61,20 @@ The platform focuses on **trust and transparency**. Reviews are tied to verified
 ### Frontend
 
 - React 18
-- Vite
-- React Router
+- Vite 8
 - Tailwind CSS
 - Axios
-- lucide-react
-- react-hot-toast
+- React Router
 
 ### Backend
 
 - Node.js
 - Express.js
 - MongoDB
-- Mongoose
-- JSON Web Token (JWT)
+- Mongoose 9
+- JSON Web Token (JWT) Authentication
 - bcryptjs
-- express-validator
-- multer
+
 
 ### Optional Integrations
 
@@ -128,8 +125,8 @@ Follow these instructions to run Fixyn locally.
 
 Install the following:
 
-- [Node.js](https://nodejs.org/) 18 or later
-- [MongoDB Community Server](https://www.mongodb.com/try/download/community) or a MongoDB Atlas database
+- Node.js 20.19.0 or higher (Node.js 24 recommended)
+- [MongoDB Community Server 6.0 or higher](https://www.mongodb.com/try/download/community) or a MongoDB Atlas database
 - [Git](https://git-scm.com/)
 
 ### 1. Clone the Repository
@@ -150,7 +147,7 @@ cd server
 Install dependencies:
 
 ```bash
-npm install
+npm ci  
 ```
 
 Copy the example environment file:
@@ -172,7 +169,7 @@ NODE_ENV=development
 PORT=5000
 CLIENT_URL=http://localhost:5173
 
-MONGO_URI=mongodb://127.0.0.1:27017/fixmydevice
+MONGO_URI=mongodb://127.0.0.1:27017/fixyn
 JWT_SECRET=replace_with_a_long_random_secret
 JWT_EXPIRES_IN=7d
 ```
@@ -191,9 +188,8 @@ npm run dev
 
 The backend should start at:
 
-```text
-http://localhost:5000
-```
+Backend URL: http://localhost:5000
+
 
 ### 4. Configure the Frontend
 
@@ -206,7 +202,7 @@ cd client
 Install frontend dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 Create a `client/.env` file with the following:
@@ -225,9 +221,7 @@ npm run dev
 
 Open the application in your browser:
 
-```text
-http://localhost:5173
-```
+Frontend URL: http://localhost:5173
 
 You should now be able to use Fixyn locally.
 
@@ -258,6 +252,33 @@ You should now be able to use Fixyn locally.
 
 ---
 
+## API Health Monitoring
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/health` | Checks API availability |
+| GET | `/api/ready` | Reports database connection readiness and server uptime |
+
+The readiness endpoint returns HTTP 200 when MongoDB
+is connected and HTTP 503 when the connection is unavailable.
+
+## Security and Reliability
+
+- JWT-based authentication
+- Bcrypt password hashing
+- Environment variable validation
+- Authentication rate limiting
+- Helmet security middleware
+- Centralized API error handling
+- Environment secret protection
+- Database readiness monitoring
+- Dependency security auditing
+
+Run dependency security audits from the client and server directories:
+
+```bash
+npm audit
+```
 ## Demo Accounts
 
 After configuring the backend and running the seed script, demo accounts can be used to explore the application.
@@ -363,6 +384,26 @@ For deployment, host the frontend using a static hosting provider and run the ba
 Configure the production environment variables, including the frontend origin and backend API URL, according to your deployment setup.
 
 ---
+## Development Roadmap
+
+- [x] Core marketplace functionality
+- [x] Customer and technician authentication
+- [x] Service requests and quotation management
+- [x] Verified booking and review system
+- [x] Environment configuration
+- [x] Centralized API error handling
+- [x] Database readiness monitoring
+- [x] Dependency security improvements
+- [ ] Cloud database integration
+- [ ] Full-stack production deployment
+- [ ] Animated and responsive UI redesign
+- [ ] Advanced authentication and security
+- [ ] Online payment integration
+- [ ] Conversational AI assistant
+- [ ] Real-time messaging
+- [ ] Admin dashboard
+- [ ] Automated testing and CI/CD
+- [ ] Progressive Web App support
 
 ## Future Improvements
 
