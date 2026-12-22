@@ -345,6 +345,24 @@ A review can only be created for a booking with verified status. This rule is en
 
 ---
 
+## MongoDB Atlas Configuration
+
+Fixyn supports both local MongoDB and MongoDB Atlas.
+
+To use Atlas:
+
+1. Create an Atlas cluster and database user.
+2. Authorize your current IP address.
+3. Copy the Node.js driver connection string.
+4. Set MONGO_URI in server/.env using the fixyn database.
+5. Restart the backend and verify /api/ready.
+
+Keep actual database credentials private.
+
+Local and cloud databases are independent.
+Switching databases does not migrate existing data.
+
+
 ## AI & Geolocation
 
 ### AI Features
