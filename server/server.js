@@ -88,7 +88,8 @@ app.use('/api/notifications', notificationRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT || 5000);
+const HOST = '0.0.0.0';
 
 /**
  * Startup sequence, run in order (not fire-and-forget):
@@ -116,9 +117,13 @@ const startServer = async () => {
     );
   }
 
-  app.listen(PORT, () => {
-    console.log(`Fixyn server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
-  });
+  app.listen(PORT, HOST, () => {
+  console.log(
+    `[Fixyn] Server running in ${
+      process.env.NODE_ENV || 'development'
+    } mode on port ${PORT}`
+  );
+});
 };
 
 startServer().catch((error) => {
