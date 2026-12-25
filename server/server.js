@@ -55,6 +55,17 @@ const authLimiter = rateLimit({
 });
 app.use('/api/auth', authLimiter);
 
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Welcome to Fixyn API',
+    version: '1.0.0',
+    endpoints: {
+      health: '/api/health',
+      readiness: '/api/ready'
+    }
+  });
+});
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'Fixyn API is running', timestamp: new Date().toISOString() });
