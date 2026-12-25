@@ -190,6 +190,19 @@ The backend should start at:
 
 Backend URL: http://localhost:5000
 
+## Backend Deployment
+
+- Hosting: Render
+- Runtime: Node.js 24
+- Database: MongoDB Atlas
+- Backend URL: https://fixyn-api.onrender.com
+- Health endpoint: /api/health
+- Readiness endpoint: /api/ready
+
+The backend is deployed independently of the frontend.
+Environment secrets are managed through the hosting platform.
+
+
 
 ### 4. Configure the Frontend
 
